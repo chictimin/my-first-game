@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>색깔 맞추기 게임</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>색깔 맞추기 게임</h1>
+
+    <div class="progress-track" id="progress-track">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <p class="round-info hidden" id="round-info">
+      라운드 <span id="round-num">1</span> / 3
+    </p>
+
+    <section class="screen" id="start-screen">
+      <p>기준 색상이 5초간 나타났다가 사라집니다.<br />사라진 색을 기억해서 최대한 비슷한 색을 골라보세요. 총 3판입니다.</p>
+      <button class="btn" id="start-btn">게임 시작</button>
+    </section>
+
+    <section class="screen hidden" id="picker-screen">
+      <p>방금 본 색과 비슷한 색을 찍어보세요</p>
+      <div class="custom-picker">
+        <div class="sv-square" id="sv-square">
+          <div class="sv-cursor" id="sv-cursor"></div>
+        </div>
+        <div class="hue-slider" id="hue-slider">
+          <div class="hue-cursor" id="hue-cursor"></div>
+        </div>
+        <div class="picker-preview" id="picker-preview"></div>
+      </div>
+      <button class="btn" id="submit-btn">제출</button>
+    </section>
+
+    <section class="screen hidden" id="result-screen">
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" id="target-swatch"></div>
+          <span>목표 색상</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" id="chosen-swatch"></div>
+          <span>내가 고른 색상</span>
+        </div>
+      </div>
+      <p class="score-text" id="round-score"></p>
+      <button class="btn" id="next-btn">다음 라운드</button>
+    </section>
+
+    <section class="screen hidden" id="final-screen">
+      <h2>게임 종료</h2>
+      <p class="score-text" id="final-score"></p>
+      <button class="btn" id="restart-btn">다시하기</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
